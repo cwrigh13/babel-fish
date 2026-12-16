@@ -45,3 +45,7 @@ GitHub Actions is not used. Run `npm run deploy` from `babel-fish-app/`, and kee
 
 - `PRD.md` - product requirements.
 - `user-testing-scenarios.md` - scenarios for staff and customer testing.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
