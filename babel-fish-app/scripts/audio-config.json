@@ -1,23 +1,113 @@
 {
   "_notes": [
-    "voiceId: paste a voice ID from your ElevenLabs Voice Library for each language. Pick a native-accent voice: the model follows the voice's accent.",
+    "voiceId: a voice ID from your ElevenLabs account. Leave it empty and run with --auto-voices to have the script pick a native voice from the Voice Library, add it to your account and save its ID here.",
     "languageCode is an ISO 639-1 code sent as language_code. Cantonese has no ISO 639-1 code, so it relies on the voice and on written Cantonese text; pilot it first.",
     "Existing en-US and zh-CN clips are kept: the script skips any file already in public/audio unless you pass --force."
   ],
   "defaultModelId": "eleven_v4",
   "outputFormat": "mp3_44100_128",
   "seed": 1234,
-  "voiceSettings": { "stability": 0.6, "similarity_boost": 0.8, "style": 0, "use_speaker_boost": true, "speed": 0.9 },
+  "voiceSettings": {
+    "stability": 0.6,
+    "similarity_boost": 0.8,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 0.9
+  },
   "languages": {
-    "zh-HK": { "name": "Cantonese", "voiceId": "", "languageCode": null, "matchNames": ["cantonese", "yue"] },
-    "ne-NP": { "name": "Nepali", "voiceId": "", "languageCode": "ne", "matchNames": ["nepali"] },
-    "el-GR": { "name": "Greek", "voiceId": "", "languageCode": "el", "matchNames": ["greek"] },
-    "ar-SA": { "name": "Arabic", "voiceId": "", "languageCode": "ar", "matchNames": ["arabic"] },
-    "mk-MK": { "name": "Macedonian", "voiceId": "", "languageCode": "mk", "matchNames": ["macedonian"] },
-    "es-ES": { "name": "Spanish", "voiceId": "", "languageCode": "es", "matchNames": ["spanish"] },
-    "it-IT": { "name": "Italian", "voiceId": "", "languageCode": "it", "matchNames": ["italian"] },
-    "id-ID": { "name": "Indonesian", "voiceId": "", "languageCode": "id", "matchNames": ["indonesian"] },
-    "zh-CN": { "name": "Mandarin", "voiceId": "", "languageCode": null, "matchNames": ["chinese", "mandarin"] },
-    "en-US": { "name": "English", "voiceId": "", "languageCode": "en", "matchNames": ["english"] }
+    "zh-HK": {
+      "name": "Cantonese",
+      "voiceId": "",
+      "languageCode": null,
+      "matchNames": [
+        "cantonese",
+        "yue"
+      ],
+      "libraryLanguage": "yue",
+      "librarySearch": "cantonese"
+    },
+    "ne-NP": {
+      "name": "Nepali",
+      "voiceId": "",
+      "languageCode": "ne",
+      "matchNames": [
+        "nepali"
+      ],
+      "libraryLanguage": "ne"
+    },
+    "el-GR": {
+      "name": "Greek",
+      "voiceId": "",
+      "languageCode": "el",
+      "matchNames": [
+        "greek"
+      ],
+      "libraryLanguage": "el"
+    },
+    "ar-SA": {
+      "name": "Arabic",
+      "voiceId": "",
+      "languageCode": "ar",
+      "matchNames": [
+        "arabic"
+      ],
+      "libraryLanguage": "ar"
+    },
+    "mk-MK": {
+      "name": "Macedonian",
+      "voiceId": "",
+      "languageCode": "mk",
+      "matchNames": [
+        "macedonian"
+      ],
+      "libraryLanguage": "mk"
+    },
+    "es-ES": {
+      "name": "Spanish",
+      "voiceId": "",
+      "languageCode": "es",
+      "matchNames": [
+        "spanish"
+      ],
+      "libraryLanguage": "es"
+    },
+    "it-IT": {
+      "name": "Italian",
+      "voiceId": "",
+      "languageCode": "it",
+      "matchNames": [
+        "italian"
+      ],
+      "libraryLanguage": "it"
+    },
+    "id-ID": {
+      "name": "Indonesian",
+      "voiceId": "",
+      "languageCode": "id",
+      "matchNames": [
+        "indonesian"
+      ],
+      "libraryLanguage": "id"
+    },
+    "zh-CN": {
+      "name": "Mandarin",
+      "voiceId": "",
+      "languageCode": null,
+      "matchNames": [
+        "chinese",
+        "mandarin"
+      ],
+      "libraryLanguage": "zh",
+      "librarySearch": "mandarin"
+    },
+    "en-US": {
+      "name": "English",
+      "voiceId": "",
+      "languageCode": "en",
+      "matchNames": [
+        "english"
+      ],
+      "libraryLanguage": "en"
+    }
   }
 }

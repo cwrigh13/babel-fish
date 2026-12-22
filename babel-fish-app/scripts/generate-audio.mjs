@@ -14,6 +14,9 @@
 //   --lang a,b    language codes to generate (default: every language in audio-config.json with a voiceId)
 //   --ids a,b     only these phrase ids
 //   --force       overwrite clips that already exist (default: skip them)
+//   --force-lang a,b  overwrite existing clips for these languages only
+//   --auto-voices  for any language with no voiceId, pick a voice from the ElevenLabs Voice Library
+//                  that speaks it, add it to your account and save its ID in audio-config.json
 //   --dry-run     print what would be generated, with character totals, and call nothing
 //   --check       call GET /v1/models and report whether each configured model lists each language
 //
@@ -27,7 +30,7 @@ import path from 'node:path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appDir = path.resolve(here, '..');
 const audioDir = path.join(appDir, 'public', 'audio');
-const API = 'https://api.elevenlabs.io/v1';
+const API = process.env.ELEVENLABS_API_BASE || 'https://api.elevenlabs.io/v1';
 const PRICE_PER_1K_CHARS_USD = 0.08; // ElevenLabs API list price for v4, v3 and Multilingual v2
 
 const args = process.argv.slice(2);
@@ -71,6 +74,32 @@ async function api(pathname, init = {}) {
   throw new Error('ElevenLabs kept returning errors after 4 attempts.');
 }
 
+// Pick a Voice Library voice for one language, add it to the account and return its ID
+async function pickVoice(code, lang) {
+  const tries = [];
+  if (lang.libraryLanguage) tries.push(`language=${encodeURIComponent(lang.libraryLanguage)}`);
+  if (lang.librarySearch) tries.push(`search=${encodeURIComponent(lang.librarySearch)}`);
+  for (const q of tries) {
+    const res = await api(`/shared-voices?page_size=50&${q}`);
+    const { voices = [] } = await res.json();
+    const usable = voices.filter(v => v.voice_id && (v.public_owner_id || v.owner_id) && v.free_users_allowed !== false);
+    const native = usable.filter(v => !v.language || v.language === lang.libraryLanguage);
+    const pool = native.length ? native : usable;
+    if (!pool.length) continue;
+    const score = v => (v.cloned_by_count || 0) + (v.usage_character_count_1y || 0) / 1000;
+    const pick = pool.sort((a, b) => score(b) - score(a))[0];
+    const owner = pick.public_owner_id || pick.owner_id;
+    const added = await api(`/voices/add/${encodeURIComponent(owner)}/${encodeURIComponent(pick.voice_id)}`, {
+      method: 'POST',
+      body: JSON.stringify({ new_name: `Babel Fish ${lang.name}` }),
+    });
+    const { voice_id } = await added.json();
+    console.log(`${code}: picked "${pick.name}" (${[pick.language, pick.accent, pick.gender].filter(Boolean).join(', ') || 'no details'}), added as Babel Fish ${lang.name}`);
+    return voice_id || pick.voice_id;
+  }
+  throw new Error(`${code}: found no Voice Library voice for ${lang.name}. Pick one on the ElevenLabs site and paste its ID into scripts/audio-config.json.`);
+}
+
 async function main() {
   const config = JSON.parse(await readFile(path.join(here, 'audio-config.json'), 'utf8'));
   const phrases = await loadPhrases();
@@ -96,6 +125,17 @@ async function main() {
     return;
   }
 
+  if (flag('auto-voices') && !dryRun) {
+    let changed = false;
+    for (const code of wantLangs) {
+      if (config.languages[code].voiceId) continue;
+      config.languages[code].voiceId = await pickVoice(code, config.languages[code]);
+      changed = true;
+    }
+    if (changed) await writeFile(path.join(here, 'audio-config.json'), JSON.stringify(config, null, 2) + '\n');
+  }
+
+  const forceLangs = opt('force-lang') || [];
   await mkdir(audioDir, { recursive: true });
   let totalChars = 0, made = 0, skipped = 0, missing = 0;
 
@@ -113,7 +153,7 @@ async function main() {
       const text = (phrase.translations?.[code] || '').trim();
       if (!text) { missing++; continue; }
       const out = path.join(audioDir, `${phrase.id}_${code}.mp3`);
-      if (!flag('force') && await exists(out)) { skipped++; continue; }
+      if (!flag('force') && !forceLangs.includes(code) && await exists(out)) { skipped++; continue; }
       totalChars += text.length;
       if (dryRun) { console.log(`  would make ${path.basename(out)} (${text.length} chars)`); continue; }
 
