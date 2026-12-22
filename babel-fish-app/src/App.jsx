@@ -390,7 +390,7 @@ function MainApp() {
 
   // Speaker icon SVG
   const speakerIcon = (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 inline-block ml-2">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7" aria-hidden="true">
       <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.5A2.25 2.25 0 0 0 2.25 9v6a2.25 2.25 0 0 0 2.25 2.25h2.44l4.5 4.5c.944.945 2.56.276 2.56-1.06V4.06ZM18.04 14.94a6.5 6.5 0 0 0 0-5.88l1.776-1.776a8.25 8.25 0 1 1 0 9.432l-1.776-1.776Z" />
     </svg>
   );
@@ -406,167 +406,61 @@ function MainApp() {
   });
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: brandColors.lightGreyBackground }}>
+    <div className="min-h-screen">
       <style>
         {`
         @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Work Sans', sans-serif; margin: 0; }
-        .text-shadow-light { text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.05); }
-        .button-base {
-          padding: 0.75rem 1.5rem;
-          border-radius: 9999px; /* Fully rounded */
-          font-weight: 600; /* Semi-bold */
-          transition: all 0.2s ease-in-out;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-          border: none;
-        }
-        .button-primary-active {
-          background-color: #007A70; /* darker teal so white text meets 4.5:1 */
-          color: white;
-          transform: scale(1.05);
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-        .button-primary-inactive {
-          background-color: #E5E7EB; /* Tailwind gray-200 */
-          color: #333333;
-        }
-        .button-primary-inactive:hover {
-          background-color: #E0F2F1;
-          color: #007A70;
-          transform: translateY(-1px);
-          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-        }
-        .button-accent-active {
-          background-color: #EB001B;
-          color: white;
-          transform: scale(1.05);
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-        .button-accent-inactive {
-          background-color: #E5E7EB; /* Tailwind gray-200 */
-          color: #333333;
-        }
-        .button-accent-inactive:hover {
-          background-color: #FDE0DF;
-          color: #EB001B;
-          transform: translateY(-1px);
-          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-        }
-        .phrase-list-grid { /* New class for grid layout */
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(calc(50% - 1rem), 1fr)); /* Two columns, considering gap */
-          gap: 1rem; /* Gap between cards */
-        }
-        @media (max-width: 640px) { /* Adjust for small screens */
-          .phrase-list-grid {
-            grid-template-columns: 1fr; /* Single column on mobile */
-          }
-        }
-        .phrase-card {
-          background-color: white;
-          padding: 1.5rem;
-          border-radius: 0.75rem; /* rounded-lg */
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-start; /* Align content to the start (left) */
-          transition: all 0.2s ease-in-out;
-        }
-        .phrase-card:hover {
-          box-shadow: 0 8px 12px rgba(0, 0, 0, 0.12);
-          transform: translateY(-2px);
-        }
-        .category-section {
-          background-color: #E0F2F1;
-          padding: 1.5rem;
-          border-radius: 0.75rem; /* rounded-lg */
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-        .staff-category-button-active {
-          background-color: #1967D2;
-          color: white;
-          transform: scale(1.05);
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-        .staff-category-button-inactive {
-          background-color: #F1F3F4;
-          color: #3C4043;
-        }
-        .staff-category-button-inactive:hover {
-          background-color: #E8EAED;
-          color: #1967D2;
-          transform: translateY(-1px);
-          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-        }
-        .customer-category-button-active { /* New class for customer filter */
-          background-color: #EB001B; /* Use accent color for active */
-          color: white;
-          transform: scale(1.05);
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-        .customer-category-button-inactive { /* New class for customer filter */
-          background-color: #F1F3F4;
-          color: #3C4043;
-        }
-        .customer-category-button-inactive:hover { /* New class for customer filter */
-          background-color: #FDE0DF;
-          color: #EB001B;
-          transform: translateY(-1px);
-          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-        }
-        .popup-overlay { /* Generic popup overlay */
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background-color: rgba(0, 0, 0, 0.7);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          z-index: 1000;
-        }
-        .popup-content { /* Generic popup content */
-          background-color: white;
-          padding: 2rem;
-          border-radius: 1rem;
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-          text-align: center;
-          position: relative;
-          max-width: 90vw;
-          max-height: 90vh;
-          display: flex;
-          flex-direction: column;
-        }
-        .popup-close { /* Generic popup close button */
-          position: absolute;
-          top: 0.75rem;
-          right: 0.75rem;
-          background: none;
-          border: none;
-          font-size: 1.5rem;
-          cursor: pointer;
-          color: #333333;
-          padding: 0.25rem;
-          line-height: 1;
-        }
+        body { font-family: 'Work Sans', sans-serif; margin: 0; background: #F2F5F5; }
+        .app-header { background: #007A70; color: white; }
+        .mode-switch { display: flex; gap: 4px; padding: 4px; background: #E1E8E7; border-radius: 9999px; max-width: 480px; margin: 0 auto; }
+        .mode-switch button { flex: 1; min-height: 52px; border: none; border-radius: 9999px; background: transparent; color: #1F2937; font-weight: 700; line-height: 1.2; padding: 0.4rem 0.75rem; transition: background-color 0.15s, color 0.15s; }
+        .mode-switch button:hover { background: rgba(255,255,255,0.7); }
+        .mode-switch .mode-on-staff, .mode-switch .mode-on-staff:hover { background: #007A70; color: white; }
+        .mode-switch .mode-on-customer, .mode-switch .mode-on-customer:hover { background: #B91C1C; color: white; }
+        .mode-switch small { display: block; font-size: 0.75rem; font-weight: 500; opacity: 0.9; }
+        .chip-row { display: flex; gap: 0.5rem; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .chip-row::-webkit-scrollbar { display: none; }
+        @media (min-width: 768px) { .chip-row { flex-wrap: wrap; overflow-x: visible; } }
+        .chip { flex: none; min-height: 44px; padding: 0 1rem; border-radius: 9999px; border: 1px solid #C9D4D2; background: white; color: #1F2937; font-size: 0.95rem; font-weight: 500; white-space: nowrap; transition: background-color 0.15s, border-color 0.15s; }
+        .chip:hover { border-color: #007A70; }
+        .chip-on-staff, .chip-on-staff:hover { background: #007A70; border-color: #007A70; color: white; }
+        .chip-on-customer, .chip-on-customer:hover { background: #B91C1C; border-color: #B91C1C; color: white; }
+        .chip-small { min-height: 40px; font-size: 0.875rem; }
+        .phrase-list-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; list-style: none; padding: 0; margin: 0; }
+        @media (min-width: 768px) { .phrase-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .phrase-card { background: white; border: 1px solid #DCE5E4; border-radius: 14px; padding: 1rem 1rem 1rem 1.25rem; display: flex; flex-direction: row; align-items: center; gap: 1rem; min-height: 88px; }
+        .phrase-main { font-size: 1.375rem; line-height: 1.35; font-weight: 600; color: #111827; }
+        @media (min-width: 768px) { .phrase-main { font-size: 1.5rem; } }
+        .phrase-main:lang(ar), .phrase-main:lang(ne) { font-size: 1.5rem; line-height: 1.6; }
+        @media (min-width: 768px) { .phrase-main:lang(ar), .phrase-main:lang(ne) { font-size: 1.625rem; } }
+        .phrase-sub { font-size: 0.95rem; line-height: 1.4; font-weight: 500; color: #4B5563; }
+        .play-btn { flex: none; width: 56px; height: 56px; border-radius: 9999px; border: none; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.18); transition: transform 0.1s; }
+        .play-btn:active { transform: scale(0.94); }
+        .play-btn:focus-visible, .chip:focus-visible, .mode-switch button:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+        .category-section { margin-bottom: 2rem; }
+        .popup-overlay { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+        .popup-content { background-color: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); text-align: center; position: relative; max-width: 90vw; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; }
+        .popup-close { position: absolute; top: 0.5rem; right: 0.5rem; background: none; border: none; font-size: 1.75rem; cursor: pointer; color: #333333; width: 44px; height: 44px; line-height: 1; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
         `}
       </style>
 
-      <div className="max-w-4xl mx-auto rounded-xl shadow-lg p-6 md:p-8" style={{ backgroundColor: 'white' }}>
-        {/* Logo */}
-        <div className="flex justify-center mb-6 p-6 rounded-lg" style={{ backgroundColor: brandColors.darkTeal }}> {/* Changed background and padding */}
+      <header className="app-header">
+        <div className="max-w-5xl mx-auto flex items-center gap-4 px-4 md:px-6 py-3">
           <img
             src={`${import.meta.env.BASE_URL}grc-logo-white.png`} // White Georges River Council logo for teal backgrounds (Brand Guidelines 2022, p. 11), served with the app
             alt="Georges River Council"
-            className="h-24 md:h-28 object-contain"
+            className="h-11 md:h-14 w-auto object-contain"
           />
+          <span className="h-10 w-px bg-white opacity-40" aria-hidden="true"></span>
+          <h1 className="leading-tight">
+            <span className="block text-xl md:text-2xl font-bold">Babel Fish</span>
+            <span className="block text-sm md:text-base font-medium opacity-90">Georges River Libraries</span>
+          </h1>
         </div>
+      </header>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-center mb-6 text-shadow-light" style={{ color: brandColors.darkTeal }}>
-          Georges River Libraries Babel Fish
-        </h1>
-
+      <div className="max-w-5xl mx-auto px-4 md:px-6 pt-4 pb-24">
         {/* Navigation */}
         {TEST_SCENARIOS_ENABLED && (
         <div className="flex justify-center gap-4 mb-4">
@@ -585,28 +479,26 @@ function MainApp() {
         </div>
         )}
 
-        {/* Mode Toggle Buttons */}
-        <div className="flex justify-center gap-4 mb-8">
+        {/* Mode Toggle */}
+        <div className="mode-switch mb-4" role="group" aria-label="Phrases for">
           <button
             onClick={() => switchMode('staff')}
-            className={`button-base mt-2 ${currentMode === 'staff' ? 'button-primary-active' : 'button-primary-inactive'}`}
+            className={currentMode === 'staff' ? 'mode-on-staff' : ''}
+            aria-pressed={currentMode === 'staff'}
           >
-            <span style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>For Staff</span><br />
+            For Staff
             {(currentMode === 'staff' ? staffLangCode : customerLangCode) !== 'en-US' && (
-            <span style={{ fontSize: '0.75rem' }}>
-              {uiText(currentMode === 'staff' ? staffLangCode : customerLangCode, 'ui_for_staff', 'For Staff')}
-            </span>
+            <small>{uiText(currentMode === 'staff' ? staffLangCode : customerLangCode, 'ui_for_staff', 'For Staff')}</small>
             )}
           </button>
           <button
             onClick={() => switchMode('customer')}
-            className={`button-base mt-2 ${currentMode === 'customer' ? 'button-accent-active' : 'button-accent-inactive'}`}
+            className={currentMode === 'customer' ? 'mode-on-customer' : ''}
+            aria-pressed={currentMode === 'customer'}
           >
-            <span style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>For Customers</span><br />
+            For Customers
             {(currentMode === 'staff' ? staffLangCode : customerLangCode) !== 'en-US' && (
-            <span style={{ fontSize: '0.75rem' }}>
-              {uiText(currentMode === 'staff' ? staffLangCode : customerLangCode, 'ui_for_customers', 'For Customers')}
-            </span>
+            <small>{uiText(currentMode === 'staff' ? staffLangCode : customerLangCode, 'ui_for_customers', 'For Customers')}</small>
             )}
           </button>
         </div>
@@ -615,16 +507,13 @@ function MainApp() {
         {currentMode === 'staff' && (
           <>
             {/* Language Selection Buttons */}
-            <div className="flex flex-wrap justify-center gap-2 mb-4">
+            <div className="chip-row mb-2">
               {ENABLED_LANGUAGES.map((langName) => (
                 <button
                   key={langName}
                   onClick={() => setStaffLanguage(langName)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-in-out mt-2
-                    ${staffLanguage === langName
-                      ? 'bg-teal-700 text-white shadow-md'
-                      : 'bg-gray-100 text-gray-700 hover:bg-teal-100 hover:text-teal-600'
-                    }`}
+                  className={`chip ${staffLanguage === langName ? 'chip-on-staff' : ''}`}
+                  aria-pressed={staffLanguage === langName}
                 >
                   {langName}
                 </button>
@@ -642,14 +531,10 @@ function MainApp() {
 
             {/* Category Filter Buttons */}
             {visibleStaffSubcategories.length > 1 && (
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
+            <div className="chip-row mb-6">
               <button
                 onClick={() => setStaffSubcategoryFilter('All')}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-in-out mt-2
-                  ${staffSubcategoryFilter === 'All'
-                    ? 'staff-category-button-active'
-                    : 'staff-category-button-inactive'
-                  }`}
+                className={`chip chip-small ${staffSubcategoryFilter === 'All' ? 'chip-on-staff' : ''}`}
               >
                 All
               </button>
@@ -657,11 +542,7 @@ function MainApp() {
                 <button
                   key={actualCategoryName}
                   onClick={() => setStaffSubcategoryFilter(actualCategoryName)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-in-out mt-2
-                    ${staffSubcategoryFilter === actualCategoryName
-                      ? 'staff-category-button-active'
-                      : 'staff-category-button-inactive'
-                    }`}
+                  className={`chip chip-small ${staffSubcategoryFilter === actualCategoryName ? 'chip-on-staff' : ''}`}
                 >
                   {displayKey}
                 </button>
@@ -674,16 +555,13 @@ function MainApp() {
         {/* Language Selection for Customer Section */}
         {currentMode === 'customer' && (
           <>
-            <div className="flex flex-wrap justify-center gap-2 mb-4">
+            <div className="chip-row mb-2">
               {ENABLED_LANGUAGES.filter(langName => langName !== 'English').map((langName) => ( // Filter out English if present
                 <button
                   key={langName}
                   onClick={() => setCustomerLanguage(langName)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-in-out mt-2
-                    ${customerLanguage === langName
-                      ? 'bg-red-700 text-white shadow-md'
-                      : 'bg-gray-100 text-gray-700 hover:bg-red-100 hover:text-red-600'
-                    }`}
+                  className={`chip ${customerLanguage === langName ? 'chip-on-customer' : ''}`}
+                  aria-pressed={customerLanguage === langName}
                 >
                   {`${LANGUAGE_CODES[langName].nativeName} (${langName})`}
                 </button>
@@ -691,14 +569,10 @@ function MainApp() {
             </div>
             {/* Customer Category Filter Buttons */}
             {visibleCustomerSubcategories.length > 1 && (
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
+            <div className="chip-row mb-6">
               <button
                 onClick={() => setCustomerSubcategoryFilter('All')}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-in-out mt-2
-                  ${customerSubcategoryFilter === 'All'
-                    ? 'customer-category-button-active'
-                    : 'customer-category-button-inactive'
-                  }`}
+                className={`chip chip-small ${customerSubcategoryFilter === 'All' ? 'chip-on-customer' : ''}`}
               >
                 All
               </button>
@@ -706,11 +580,7 @@ function MainApp() {
                 <button
                   key={actualCategoryName}
                   onClick={() => setCustomerSubcategoryFilter(actualCategoryName)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-in-out mt-2
-                    ${customerSubcategoryFilter === actualCategoryName
-                      ? 'customer-category-button-active'
-                      : 'customer-category-button-inactive'
-                    }`}
+                  className={`chip chip-small ${customerSubcategoryFilter === actualCategoryName ? 'chip-on-customer' : ''}`}
                 >
                   {displayKey}
                 </button>
@@ -730,7 +600,7 @@ function MainApp() {
         {/* Sorted Categories for Current Mode */}
         {sortedCategoryKeys.map((category) => (
           <div key={category} className="mb-8 category-section">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 pb-2 border-b-2" style={{ color: brandColors.darkTeal, borderColor: brandColors.primaryTeal }}>
+            <h2 className="text-lg md:text-xl font-bold mb-3" style={{ color: brandColors.darkTeal }}>
               {category}
             </h2>
             <ul className="phrase-list-grid">
@@ -743,18 +613,17 @@ function MainApp() {
                       className="phrase-card cursor-pointer"
                       onClick={() => setShowLanguageChoicePopup(true)} // Click to open popup
                     >
-                      <div className="flex-1 text-left mb-4">
-                        <p className="text-base font-medium mb-1" style={{ color: brandColors.darkGreyText }}> {/* Adjusted size */}
+                      <div className="flex-1 min-w-0 text-left">
+                        <p className="phrase-sub mb-1">
                           {staffLanguage === 'Cantonese'
                             ? "Do you prefer to speak Cantonese or Mandarin?"
                             : "Do you prefer to speak Mandarin or Cantonese?"}
                         </p>
-                        <p className="text-lg font-semibold" style={{ color: brandColors.darkTeal }} lang={staffLangCode}> {/* Adjusted size */}
+                        <p className="phrase-main" lang={staffLangCode}>
                           {phrases.find(p => p.english === 'Do you prefer to speak Mandarin or Cantonese?').translations?.[staffLangCode] || 'Do you prefer to speak Mandarin or Cantonese?'}
                         </p>
-                        <br />
-                        <span className="text-blue-600 text-sm font-semibold"> {/* Adjusted size */}
-                          Click for options ({uiText(staffLangCode, 'ui_click_for_options', 'Click for options')})
+                        <span className="block mt-2 text-sm font-semibold" style={{ color: brandColors.darkTeal }}>
+                          Tap for options ({uiText(staffLangCode, 'ui_click_for_options', 'Click for options')})
                         </span>
                       </div>
                       <button
@@ -762,8 +631,8 @@ function MainApp() {
                           e.stopPropagation();
                           playPhrase(phrases.find(p => p.english === 'Do you prefer to speak Mandarin or Cantonese?'), staffLangCode);
                         }}
-                        className="flex-shrink-0 p-3 rounded-full shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-opacity-75"
-                        style={{ backgroundColor: brandColors.primaryTeal, color: 'white', focusRingColor: brandColors.primaryTeal }}
+                        className="play-btn"
+                        style={{ backgroundColor: brandColors.darkTeal }}
                         title="Play audio"
                       >
                         {speakerIcon}
@@ -792,29 +661,31 @@ function MainApp() {
                   key={phrase.id}
                   className="phrase-card"
                 >
-                  <div className="flex-1 text-left mb-4">
+                  <div className="flex-1 min-w-0 text-left">
                     {currentMode === 'staff' ? (
+                      staffLangCode === 'en-US' ? (
+                        <p className="phrase-main">{cardEnglish}</p>
+                      ) : (
                       <>
-                        <p className="text-lg font-semibold mb-1" style={{ color: brandColors.darkTeal }}>{cardEnglish}</p>
-                        {staffLangCode !== 'en-US' && (
-                        <p className="text-base font-medium text-start" style={{ color: brandColors.darkGreyText }} lang={staffLangCode} dir={textDir(staffLangCode)}>
+                        <p className="phrase-sub mb-1">{cardEnglish}</p>
+                        <p className="phrase-main text-start" lang={staffLangCode} dir={textDir(staffLangCode)}>
                           {phrase.translations[staffLangCode]}
                         </p>
-                        )}
                       </>
+                      )
                     ) : (
                       <>
-                        <p className="text-lg font-semibold mb-1 text-start" style={{ color: brandColors.darkTeal }} lang={customerLangCode} dir={textDir(customerLangCode)}>
+                        <p className="phrase-main text-start" lang={customerLangCode} dir={textDir(customerLangCode)}>
                           {phrase.translations[customerLangCode]}
                         </p>
-                        <p className="text-base font-medium" style={{ color: brandColors.darkGreyText }}>
+                        <p className="phrase-sub mt-1">
                           {cardEnglish}
                           {phrase.english === 'How do I get to Centrelink?' && (
                             <>
                               <br />
                               <button
                                 type="button"
-                                className="text-sm ml-0 italic underline"
+                                className="text-base font-semibold underline mt-1 py-2"
                                 style={{color: brandColors.darkTeal}}
                                 lang={customerLangCode}
                                 dir={textDir(customerLangCode)}
@@ -834,8 +705,8 @@ function MainApp() {
                       e.stopPropagation();
                       playCard();
                     }}
-                    className="flex-shrink-0 p-3 rounded-full shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-opacity-75"
-                    style={{ backgroundColor: currentMode === 'staff' ? brandColors.darkTeal : brandColors.accentRed, color: 'white' }}
+                    className="play-btn"
+                    style={{ backgroundColor: currentMode === 'staff' ? brandColors.darkTeal : '#B91C1C' }}
                     title="Play audio"
                     aria-label={`Play audio: ${cardEnglish}`}
                   >
@@ -918,9 +789,9 @@ function MainApp() {
                         setStaffLanguage('Cantonese');
                         setShowLanguageChoicePopup(false);
                       }}>
-                        <div className="flex-1 text-left">
-                          <p className="text-base font-medium mb-1" style={{ color: brandColors.darkGreyText }}>I speak Cantonese.</p>
-                          <p className="text-lg font-semibold" style={{ color: brandColors.darkTeal }}>
+                        <div className="flex-1 min-w-0 text-left">
+                          <p className="phrase-sub mb-1">I speak Cantonese.</p>
+                          <p className="phrase-main">
                             {initialPhrases.find(p => p.english === 'I speak Cantonese.' && p.type === 'staff').translations[LANGUAGE_CODES['Cantonese'].code] || 'I speak Cantonese.'}
                           </p>
                         </div>
@@ -929,8 +800,8 @@ function MainApp() {
                             e.stopPropagation();
                             playPhrase(initialPhrases.find(p => p.english === 'I speak Cantonese.' && p.type === 'staff'), LANGUAGE_CODES['Cantonese'].code);
                           }}
-                          className="flex-shrink-0 p-3 rounded-full shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-opacity-75"
-                          style={{ backgroundColor: brandColors.primaryTeal, color: 'white', focusRingColor: brandColors.primaryTeal }}
+                          className="play-btn"
+                          style={{ backgroundColor: brandColors.darkTeal }}
                           title="Play audio"
                         >
                           {speakerIcon}
@@ -945,9 +816,9 @@ function MainApp() {
                         setStaffLanguage('Mandarin');
                         setShowLanguageChoicePopup(false);
                       }}>
-                        <div className="flex-1 text-left">
-                          <p className="text-base font-medium mb-1" style={{ color: brandColors.darkGreyText }}>I speak Mandarin.</p>
-                          <p className="text-lg font-semibold" style={{ color: brandColors.darkTeal }}>
+                        <div className="flex-1 min-w-0 text-left">
+                          <p className="phrase-sub mb-1">I speak Mandarin.</p>
+                          <p className="phrase-main">
                             {initialPhrases.find(p => p.english === 'I speak Mandarin.' && p.type === 'staff').translations[LANGUAGE_CODES['Mandarin'].code] || 'I speak Mandarin.'}
                           </p>
                         </div>
@@ -956,8 +827,8 @@ function MainApp() {
                             e.stopPropagation();
                             playPhrase(initialPhrases.find(p => p.english === 'I speak Mandarin.' && p.type === 'staff'), LANGUAGE_CODES['Mandarin'].code);
                           }}
-                          className="flex-shrink-0 p-3 rounded-full shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-opacity-75"
-                          style={{ backgroundColor: brandColors.primaryTeal, color: 'white', focusRingColor: brandColors.primaryTeal }}
+                          className="play-btn"
+                          style={{ backgroundColor: brandColors.darkTeal }}
                           title="Play audio"
                         >
                           {speakerIcon}
@@ -975,9 +846,9 @@ function MainApp() {
                         setStaffLanguage('Mandarin');
                         setShowLanguageChoicePopup(false);
                       }}>
-                        <div className="flex-1 text-left">
-                          <p className="text-base font-medium mb-1" style={{ color: brandColors.darkGreyText }}>I speak Mandarin.</p>
-                          <p className="text-lg font-semibold" style={{ color: brandColors.darkTeal }}>
+                        <div className="flex-1 min-w-0 text-left">
+                          <p className="phrase-sub mb-1">I speak Mandarin.</p>
+                          <p className="phrase-main">
                             {initialPhrases.find(p => p.english === 'I speak Mandarin.' && p.type === 'staff').translations[LANGUAGE_CODES['Mandarin'].code] || 'I speak Mandarin.'}
                           </p>
                         </div>
@@ -986,8 +857,8 @@ function MainApp() {
                             e.stopPropagation();
                             playPhrase(initialPhrases.find(p => p.english === 'I speak Mandarin.' && p.type === 'staff'), LANGUAGE_CODES['Mandarin'].code);
                           }}
-                          className="flex-shrink-0 p-3 rounded-full shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-opacity-75"
-                          style={{ backgroundColor: brandColors.primaryTeal, color: 'white', focusRingColor: brandColors.primaryTeal }}
+                          className="play-btn"
+                          style={{ backgroundColor: brandColors.darkTeal }}
                           title="Play audio"
                         >
                           {speakerIcon}
@@ -1002,9 +873,9 @@ function MainApp() {
                         setStaffLanguage('Cantonese');
                         setShowLanguageChoicePopup(false);
                       }}>
-                        <div className="flex-1 text-left">
-                          <p className="text-base font-medium mb-1" style={{ color: brandColors.darkGreyText }}>I speak Cantonese.</p>
-                          <p className="text-lg font-semibold" style={{ color: brandColors.darkTeal }}>
+                        <div className="flex-1 min-w-0 text-left">
+                          <p className="phrase-sub mb-1">I speak Cantonese.</p>
+                          <p className="phrase-main">
                             {initialPhrases.find(p => p.english === 'I speak Cantonese.' && p.type === 'staff').translations[LANGUAGE_CODES['Cantonese'].code] || 'I speak Cantonese.'}
                           </p>
                         </div>
@@ -1013,8 +884,8 @@ function MainApp() {
                             e.stopPropagation();
                             playPhrase(initialPhrases.find(p => p.english === 'I speak Cantonese.' && p.type === 'staff'), LANGUAGE_CODES['Cantonese'].code);
                           }}
-                          className="flex-shrink-0 p-3 rounded-full shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-opacity-75"
-                          style={{ backgroundColor: brandColors.primaryTeal, color: 'white', focusRingColor: brandColors.primaryTeal }}
+                          className="play-btn"
+                          style={{ backgroundColor: brandColors.darkTeal }}
                           title="Play audio"
                         >
                           {speakerIcon}
