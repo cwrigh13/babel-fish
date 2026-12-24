@@ -1059,6 +1059,10 @@ function MainApp() {
           </div>
         )}
 
+        <footer className="py-6 text-center text-sm text-gray-600">
+          Built by <a href="https://www.cwrigh13.com/babel-fish" className="underline hover:text-gray-900">Court Laszlo Wright</a>
+        </footer>
+
         {/* Feedback Button */}
         <FeedbackButton onClick={() => setShowFeedbackModal(true)} />
 
